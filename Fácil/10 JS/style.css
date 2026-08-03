@@ -1,0 +1,58 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contador{
+    background-color: darkgoldenrod;
+    border-radius: 8px;
+    width: 280px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.200);
+}
+
+h1 {
+    font-size: 2.5em;
+    font-weight: 800;
+    color: #491acc;
+}
+
+#numero {
+    font-size: 4em;
+    font-weight: bold;
+    color: black;
+    transition: color 0.2s;
+}
+
+.botoes {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    width: 64px;
+    height: 40px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #b6b6b6;
+    transform: translateY(-5px);
+}
