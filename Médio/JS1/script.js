@@ -1,12 +1,14 @@
-const form = document.getElementsById('form')
+const form = document.getElementById('form')
 
-const nome = document.getElementsById('nome')
-const email = document.getElementsById('email')
-const senha = document.getElementsById('senha')
+const nome = document.getElementById('nome')
+const email = document.getElementById('email')
+const senha = document.getElementById('senha')
+const rsenha = document.getElementById('rsenha')
 
-const erroNome = document.getElementsById('erro-nome')
-const erroEmail = document.getElementsById('erro-email')
-const erroSenha = document.getElementsById('erro-senha')
+const erroNome = document.getElementById('erro-nome')
+const erroEmail = document.getElementById('erro-email')
+const erroSenha = document.getElementById('erro-senha')
+const erroRSenha = document.getElementById('erro-rsenha')
 
 function validarNome() {
     const valor = nome.value.trim()
@@ -57,3 +59,48 @@ function validarSenha() {
     mostrarSucesso(senha, erroSenha)
     return true
 }
+
+function validarRSenha() {
+    const valor1 = rsenha.value
+    const valor2 = senha.value
+
+    if (valor1.length === 0) {
+        mostrarErro(rsenha, erroRSenha, 'Confirmação de senha é obrigatória!')
+        return false
+  }
+
+    if (valor1 !== valor2) {
+        mostrarErro(rsenha, erroRSenha, 'As senhas não coincidem!')
+        return false
+    }
+
+    mostrarSucesso(rsenha, erroRSenha)
+    return true
+}
+
+function mostrarErro(input, span, mensagem) {
+    input.classList.remove('valido')
+    input.classList.add('invalido')
+    span.textContent = mensagem
+}
+
+function mostrarSucesso(input, span) {
+    input.classList.remove('invalido')
+    input.classList.add('valido')
+    span.textContent = ''
+}
+
+nome.addEventListener('input', validarNome)
+email.addEventListener('input', validarEmail)
+senha.addEventListener('input', validarSenha)
+rsenha.addEventListener('input', validarRSenha)
+
+form.addEventListener('submit', function(e){
+  e.preventDefault()
+  
+  const tudo_valido = validarNome() & validarEmail() & validarSenha() & validarRSenha()
+
+  if (tudo_valido) {
+    alert('Cadastro realizado com Sucesso!')
+  }
+})
